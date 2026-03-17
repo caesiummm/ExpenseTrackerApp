@@ -1,0 +1,110 @@
+<resources>
+    <string name="app_name">ExpenseTracker</string>
+
+    <!-- Common -->
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="ok">OK</string>
+    <string name="create">Create</string>
+    <string name="none">None</string>
+    <string name="edit_content_desc">Edit</string>
+    <string name="delete_content_desc">Delete</string>
+
+    <!-- Validation errors -->
+    <string name="error_name_required">Name is required</string>
+    <string name="error_invalid_amount">Enter a valid amount</string>
+    <string name="error_currency_required">Currency is required</string>
+    <string name="error_start_date_required">Start date is required</string>
+    <string name="error_end_date_required">End date is required</string>
+    <string name="error_end_date_before_start">End date must be on or after start date</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_overview">Overview</string>
+    <string name="nav_fixed_costs">Fixed Costs</string>
+    <string name="nav_budget">Budget</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Overview screen -->
+    <string name="delete_event">Delete Event</string>
+    <string name="delete_event_message">Delete \'%1$s\'? All %2$d expense entries linked to it will also be permanently deleted. This cannot be undone.</string>
+    <string name="monthly_trend">Monthly Trend</string>
+    <string name="no_expense_data">No expense data yet.</string>
+    <string name="recent_expenses">Recent Expenses</string>
+    <string name="no_expenses_this_month">No expenses this month. Tap + to add one.</string>
+    <string name="expenses_section_header">Expenses</string>
+    <string name="no_expenses_for_event">No expenses for this event yet.</string>
+    <string name="view_label">View</string>
+    <string name="regular_expenses">Regular Expenses</string>
+    <string name="active_indicator">● Active</string>
+    <string name="total_spent">Total Spent</string>
+    <string name="entries_label">Entries</string>
+    <string name="dates_label">Dates</string>
+    <string name="status_label">Status</string>
+    <string name="status_active">Active</string>
+    <string name="status_inactive">Inactive</string>
+    <string name="event_options_content_desc">Event options</string>
+    <string name="expense_fallback">Expense</string>
+    <string name="delete_expense_content_desc">Delete expense</string>
+    <string name="available_to_spend">Available to Spend</string>
+
+    <!-- Budget screen -->
+    <string name="delete_category">Delete Category</string>
+    <string name="delete_category_message">Delete \'%s\'? All expenses and fixed costs linked to this category will lose their category. This cannot be undone.</string>
+    <string name="budgeted">Budgeted</string>
+    <string name="budget_total">Total: %s</string>
+    <string name="unbudgeted">Unbudgeted</string>
+    <string name="no_categories">No categories yet. Tap + to add one.</string>
+    <string name="add_category">Add Category</string>
+    <string name="default_category_content_desc">Default category</string>
+    <string name="delete_category_content_desc">Delete category</string>
+    <string name="tap_to_set_budget">Tap to set budget</string>
+    <string name="category_name_label">Category Name</string>
+    <string name="select_icon">Select Icon</string>
+    <string name="set_budget_for">Set Budget for %s</string>
+    <string name="monthly_limit_label">Monthly Limit (%s)</string>
+
+    <!-- Fixed cost screen -->
+    <string name="delete_fixed_cost">Delete Fixed Cost</string>
+    <string name="delete_fixed_cost_message">Delete \"%s\"? This cannot be undone.</string>
+    <string name="no_fixed_costs">No fixed costs added yet.</string>
+    <string name="add_fixed_cost">Add Fixed Cost</string>
+    <string name="edit_fixed_cost">Edit Fixed Cost</string>
+    <string name="name_label">Name</string>
+    <string name="amount_label">Amount (%s)</string>
+    <string name="category_optional">Category (optional)</string>
+
+    <!-- Settings screen -->
+    <string name="export_success">Exported to %s</string>
+    <string name="export_failed">Export failed: %s</string>
+    <string name="settings_currency">Currency</string>
+    <string name="default_currency_label">Default Currency (ISO code)</string>
+    <string name="currency_placeholder">e.g. MYR, USD, EUR</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="color_palette">Color Palette</string>
+    <string name="settings_export_data">Export Data</string>
+    <string name="export_description">Export all regular expenses to your Downloads folder.</string>
+    <string name="export_csv">Export CSV</string>
+    <string name="export_json">Export JSON</string>
+    <string name="selected_content_desc">Selected</string>
+
+    <!-- Add expense bottom sheet -->
+    <string name="add_expense">Add Expense</string>
+    <string name="edit_expense">Edit Expense</string>
+    <string name="update">Update</string>
+    <string name="date_label">Date</string>
+    <string name="pick_date_content_desc">Pick date</string>
+    <string name="description_optional">Description (optional)</string>
+    <string name="type_regular">Regular</string>
+    <string name="type_event">Event</string>
+    <string name="event_label">Event</string>
+    <string name="select_event">Select Event</string>
+    <string name="new_event_menu_item">+ New Event</string>
+    <string name="new_event_title">New Event</string>
+    <string name="event_name_label">Event Name</string>
+    <string name="currency_input_label">Currency (e.g. MYR)</string>
+    <string name="start_date_label">Start Date</string>
+    <string name="pick_start_date_content_desc">Pick start date</string>
+    <string name="end_date_label">End Date</string>
+    <string name="pick_end_date_content_desc">Pick end date</string>
+</resources>

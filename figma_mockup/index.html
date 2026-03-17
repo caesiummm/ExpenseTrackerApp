@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker App — Screen Designs</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Domine', Georgia, serif;
+    background: #E8EAED;
+    padding: 48px 40px;
+  }
+
+  :root {
+    --primary: #37474F;
+    --on-primary: #FFFFFF;
+    --primary-container: #CFE4EE;
+    --on-primary-container: #1A2E37;
+    --secondary: #546E7A;
+    --error: #B00020;
+    --surface: #F8FBFE;
+    --surface-variant: #E3EBF0;
+    --on-surface: #1A2127;
+    --on-surface-variant: #4E626C;
+    --outline: #7A9199;
+    --nav-bar-bg: #ECEFF1;
+    --bg: #F0F4F7;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .page-header h1 {
+    font-size: 32px; font-weight: 700; color: #1A2127; letter-spacing: -0.5px;
+  }
+  .page-header p {
+    font-size: 14px; color: #546E7A; margin-top: 8px;
+  }
+
+  .row-label {
+    font-size: 11px; font-weight: 700; color: #78909C;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 20px; margin-top: 48px;
+  }
+
+  .screens-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 28px;
+    align-items: flex-start;
+  }
+
+  .screen-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .screen-label {
+    font-size: 11px; font-weight: 700; color: #546E7A;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* Phone */
+  .phone {
+    width: 375px;
+    height: 812px;
+    background: var(--bg);
+    border-radius: 44px;
+    overflow: hidden;
+    border: 2px solid #B0BEC5;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 40px rgba(55,71,79,0.18), 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .status-bar {
+    height: 44px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    flex-shrink: 0;
+  }
+  .status-time { font-size: 13px; font-weight: 700; color: var(--on-surface); }
+  .status-icons { font-size: 12px; color: var(--on-surface); opacity: 0.7; }
+
+  .screen-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 16px 16px;
+    scrollbar-width: none;
+  }
+  .screen-content::-webkit-scrollbar { display: none; }
+
+  .bottom-nav {
+    height: 76px;
+    background: var(--nav-bar-bg);
+    border-top: 1px solid #CFD8DC;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 4px 4px;
+    flex-shrink: 0;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    flex: 1; padding: 8px 4px;
+  }
+  .nav-icon { font-size: 22px; color: var(--on-surface-variant); }
+  .nav-label { font-size: 10px; font-weight: 700; color: var(--on-surface-variant); }
+  .nav-item.active .nav-label { color: var(--primary); }
+  .nav-item.active .nav-icon { color: var(--primary); }
+
+  /* Sections */
+  .section-header {
+    font-size: 16px; font-weight: 700; color: var(--on-surface);
+    margin: 20px 0 10px; display: flex; align-items: baseline; gap: 6px;
+  }
+  .section-sub { font-size: 12px; font-weight: 400; color: var(--on-surface-variant); }
+
+  /* Cards */
+  .card {
+    background: var(--surface-variant);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 8px;
+  }
+  .card-surface {
+    background: var(--surface);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 8px;
+    border: 1px solid #CFD8DC;
+  }
+
+  /* Hero */
+  .hero-card {
+    background: var(--primary-container);
+    border-radius: 20px; padding: 24px; margin: 14px 0;
+  }
+  .hero-label { font-size: 13px; color: var(--on-primary-container); opacity: 0.72; }
+  .hero-amount { font-size: 38px; font-weight: 700; color: var(--on-primary-container); margin-top: 4px; line-height: 1.1; }
+  .hero-amount.neg { color: var(--error); }
+  .hero-sub { font-size: 11px; color: var(--on-primary-container); opacity: 0.6; margin-top: 8px; line-height: 1.5; }
+
+  /* Expense rows */
+  .expense-row { display: flex; justify-content: space-between; align-items: center; }
+  .expense-desc { font-size: 14px; font-weight: 700; color: var(--on-surface); }
+  .expense-date { font-size: 11px; color: var(--on-surface-variant); margin-top: 2px; }
+  .expense-amount { font-size: 14px; font-weight: 700; color: var(--primary); }
+
+  /* Chart */
+  .chart-wrap { padding: 4px 0; }
+  .chart-area { display: flex; align-items: flex-end; gap: 10px; height: 72px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; }
+  .bar { background: var(--primary); border-radius: 4px 4px 0 0; width: 100%; opacity: 0.7; }
+  .bar.active { opacity: 1; }
+  .bar-month { font-size: 10px; color: var(--on-surface-variant); }
+
+  /* Progress */
+  .progress-track { height: 5px; background: #CFD8DC; border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: var(--primary); }
+  .progress-fill.over { background: var(--error); }
+
+  /* Budget tile */
+  .budget-tile { background: var(--surface-variant); border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; }
+  .budget-tile-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .budget-cat { font-size: 14px; font-weight: 700; color: var(--on-surface); }
+  .budget-amounts { font-size: 12px; color: var(--on-surface-variant); margin-top: 3px; }
+  .budget-amounts.over { color: var(--error); }
+  .tile-icon { font-size: 16px; color: var(--on-surface-variant); margin-top: 2px; }
+
+  .unbudgeted-tile { background: var(--surface); border: 1px solid #CFD8DC; border-radius: 16px; padding: 14px 16px; margin-bottom: 8px; }
+  .unbudgeted-hint { font-size: 12px; color: var(--on-surface-variant); margin-top: 3px; }
+
+  /* Fixed cost */
+  .fc-row { display: flex; align-items: center; gap: 10px; }
+  .fc-info { flex: 1; }
+  .fc-name { font-size: 14px; font-weight: 700; color: var(--on-surface); }
+  .fc-cat { font-size: 11px; color: var(--on-surface-variant); margin-top: 2px; }
+  .fc-amount { font-size: 13px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+  .toggle { width: 46px; height: 26px; border-radius: 13px; background: var(--primary); position: relative; flex-shrink: 0; }
+  .toggle.off { background: #B0BEC5; }
+  .toggle-knob { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; background: white; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
+  .toggle.off .toggle-knob { right: auto; left: 3px; }
+  .icon-sm { font-size: 17px; color: var(--on-surface-variant); flex-shrink: 0; }
+  .icon-danger { font-size: 17px; color: var(--error); flex-shrink: 0; }
+
+  /* Settings */
+  .settings-section { margin-bottom: 28px; }
+  .settings-heading { font-size: 11px; font-weight: 700; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .outlined-input { border: 1.5px solid var(--outline); border-radius: 8px; padding: 11px 14px; font-family: inherit; font-size: 14px; color: var(--on-surface); background: transparent; width: 90px; }
+  .btn-primary { background: var(--primary); color: white; border: none; border-radius: 8px; padding: 11px 20px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn-outlined { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 8px; padding: 10px 18px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+  .palette-row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .palette-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .palette-circle { width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid transparent; display: flex; align-items: center; justify-content: center; }
+  .palette-circle.sel { border-color: var(--primary); }
+  .palette-inner { width: 38px; height: 38px; border-radius: 50%; }
+  .palette-name { font-size: 10px; color: var(--on-surface-variant); }
+
+  /* View selector */
+  .view-selector { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 2px; }
+  .view-label { font-size: 17px; font-weight: 700; color: var(--on-surface); }
+  .view-chevron { font-size: 13px; color: var(--on-surface-variant); }
+
+  /* Badge */
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+  .badge-active { background: #C8E6C9; color: #1B5E20; }
+  .badge-inactive { background: var(--surface-variant); color: var(--on-surface-variant); }
+
+  /* FAB */
+  .fab {
+    position: absolute; bottom: 92px; right: 18px;
+    width: 58px; height: 58px; border-radius: 18px;
+    background: var(--primary); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 300;
+    box-shadow: 0 4px 14px rgba(55,71,79,0.4);
+    z-index: 10;
+  }
+
+  /* Bottom sheet */
+  .bottom-sheet {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--surface); border-radius: 28px 28px 0 0;
+    padding: 8px 20px 28px; z-index: 20;
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.14);
+  }
+  .sheet-handle { width: 36px; height: 4px; background: #B0BEC5; border-radius: 2px; margin: 10px auto 18px; }
+  .sheet-title { font-size: 20px; font-weight: 700; color: var(--on-surface); margin-bottom: 18px; }
+  .input-group { margin-bottom: 12px; }
+  .input-label { font-size: 11px; color: var(--on-surface-variant); margin-bottom: 4px; }
+  .input-field { width: 100%; border: 1.5px solid var(--outline); border-radius: 8px; padding: 11px 14px; font-family: inherit; font-size: 14px; color: var(--on-surface); background: transparent; }
+  .dropdown-field { width: 100%; border: 1.5px solid var(--outline); border-radius: 8px; padding: 11px 14px; font-family: inherit; font-size: 14px; color: var(--on-surface); background: transparent; display: flex; justify-content: space-between; align-items: center; }
+  .chip-row { display: flex; gap: 8px; }
+  .chip { padding: 8px 18px; border-radius: 20px; font-family: inherit; font-size: 13px; border: 1.5px solid var(--outline); color: var(--on-surface-variant); background: transparent; }
+  .chip.sel { background: var(--primary); color: white; border-color: var(--primary); }
+  .sheet-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+  .btn-text { background: transparent; border: none; color: var(--primary); font-family: inherit; font-size: 14px; font-weight: 700; padding: 10px 14px; cursor: pointer; }
+
+  /* Event info cards */
+  .event-row { display: flex; align-items: center; gap: 8px; }
+  .event-info { flex: 1; }
+  .del-btn { font-size: 15px; color: var(--error); opacity: 0.75; }
+
+  /* Dialog overlay */
+  .dialog-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.34); display: flex; align-items: center; justify-content: center; z-index: 30; }
+  .dialog { background: var(--surface); border-radius: 20px; padding: 24px; margin: 0 24px; }
+  .dialog-title { font-size: 18px; font-weight: 700; color: var(--on-surface); margin-bottom: 10px; }
+  .dialog-body { font-size: 14px; color: var(--on-surface-variant); line-height: 1.55; margin-bottom: 22px; }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 4px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Expense Tracker App</h1>
+  <p>All screens · Slate palette · Light mode · Domine typeface</p>
+</div>
+
+<!-- ── ROW 1: Main tabs ── -->
+<div class="row-label">Main Screens</div>
+<div class="screens-row">
+
+  <!-- 1. OVERVIEW -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Overview</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content">
+        <div class="view-selector">
+          <span class="view-label">Regular Expenses</span>
+          <span class="view-chevron">March 2026 ▾</span>
+        </div>
+        <div class="hero-card">
+          <div class="hero-label">Available to Spend</div>
+          <div class="hero-amount">RM 1,240.00</div>
+          <div class="hero-sub">Budget RM 3,500 · Fixed costs RM 1,260 · Spent RM 1,000</div>
+        </div>
+        <div class="section-header">Monthly Trend</div>
+        <div class="card chart-wrap">
+          <div class="chart-area">
+            <div class="bar-col"><div class="bar" style="height:28px"></div><div class="bar-month">Nov</div></div>
+            <div class="bar-col"><div class="bar" style="height:46px"></div><div class="bar-month">Dec</div></div>
+            <div class="bar-col"><div class="bar" style="height:40px"></div><div class="bar-month">Jan</div></div>
+            <div class="bar-col"><div class="bar" style="height:35px"></div><div class="bar-month">Feb</div></div>
+            <div class="bar-col"><div class="bar active" style="height:56px"></div><div class="bar-month">Mar</div></div>
+          </div>
+        </div>
+        <div class="section-header">Recent Expenses</div>
+        <div class="card expense-row"><div><div class="expense-desc">Lunch at Mamak</div><div class="expense-date">17 Mar 2026</div></div><div class="expense-amount">RM 12.50</div></div>
+        <div class="card expense-row"><div><div class="expense-desc">Grab ride</div><div class="expense-date">16 Mar 2026</div></div><div class="expense-amount">RM 18.00</div></div>
+        <div class="card expense-row"><div><div class="expense-desc">Groceries</div><div class="expense-date">15 Mar 2026</div></div><div class="expense-amount">RM 96.70</div></div>
+        <div class="card expense-row"><div><div class="expense-desc">Coffee</div><div class="expense-date">14 Mar 2026</div></div><div class="expense-amount">RM 8.50</div></div>
+        <div class="card expense-row"><div><div class="expense-desc">Parking</div><div class="expense-date">13 Mar 2026</div></div><div class="expense-amount">RM 5.00</div></div>
+        <div style="height:88px"></div>
+      </div>
+      <div class="fab">+</div>
+      <div class="bottom-nav">
+        <div class="nav-item active"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. OVERVIEW – EVENT VIEW -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Overview · Event</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content">
+        <div class="view-selector">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="view-label">Tokyo Trip 2026</span>
+            <span class="badge badge-active">Active</span>
+          </div>
+          <span class="view-chevron">▾ ⋮</span>
+        </div>
+        <div class="hero-card">
+          <div class="hero-label">Total Spent</div>
+          <div class="hero-amount">¥ 42,800</div>
+          <div class="hero-sub">Event currency · JPY</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:4px;">
+          <div class="card-surface" style="flex:1;text-align:center;padding:10px 6px;margin-bottom:0;"><div style="font-size:20px;font-weight:700;color:var(--primary)">8</div><div style="font-size:10px;color:var(--on-surface-variant)">Entries</div></div>
+          <div class="card-surface" style="flex:2;text-align:center;padding:10px 6px;margin-bottom:0;"><div style="font-size:11px;font-weight:700;color:var(--on-surface);line-height:1.4;">15 Mar –<br>22 Mar 2026</div><div style="font-size:10px;color:var(--on-surface-variant)">Dates</div></div>
+          <div class="card-surface" style="flex:1;text-align:center;padding:10px;margin-bottom:0;display:flex;align-items:center;justify-content:center;"><span class="badge badge-active">Active</span></div>
+        </div>
+        <div class="section-header" style="margin-top:16px;">Expenses</div>
+        <div class="card"><div class="event-row"><div class="event-info"><div class="expense-desc">Sushi dinner</div><div class="expense-date">17 Mar 2026</div></div><div class="expense-amount" style="margin-right:8px;">¥ 8,500</div><span class="del-btn">🗑</span></div></div>
+        <div class="card"><div class="event-row"><div class="event-info"><div class="expense-desc">Train pass</div><div class="expense-date">16 Mar 2026</div></div><div class="expense-amount" style="margin-right:8px;">¥ 5,200</div><span class="del-btn">🗑</span></div></div>
+        <div class="card"><div class="event-row"><div class="event-info"><div class="expense-desc">Hotel (2 nights)</div><div class="expense-date">15 Mar 2026</div></div><div class="expense-amount" style="margin-right:8px;">¥ 18,000</div><span class="del-btn">🗑</span></div></div>
+        <div class="card"><div class="event-row"><div class="event-info"><div class="expense-desc">Ramen lunch</div><div class="expense-date">15 Mar 2026</div></div><div class="expense-amount" style="margin-right:8px;">¥ 1,100</div><span class="del-btn">🗑</span></div></div>
+        <div style="height:88px"></div>
+      </div>
+      <div class="fab">+</div>
+      <div class="bottom-nav">
+        <div class="nav-item active"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FIXED COSTS -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Fixed Costs</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content">
+        <div class="section-header" style="margin-top:16px;">Fixed Costs</div>
+        <div class="card"><div class="fc-row"><div class="fc-info"><div class="fc-name">Netflix</div><div class="fc-cat">Entertainment</div><div class="fc-amount">RM 54.90</div></div><div class="toggle"><div class="toggle-knob"></div></div><span class="icon-sm">✏</span><span class="icon-danger">🗑</span></div></div>
+        <div class="card"><div class="fc-row"><div class="fc-info"><div class="fc-name">Gym membership</div><div class="fc-cat">Health</div><div class="fc-amount">RM 120.00</div></div><div class="toggle"><div class="toggle-knob"></div></div><span class="icon-sm">✏</span><span class="icon-danger">🗑</span></div></div>
+        <div class="card-surface"><div class="fc-row"><div class="fc-info"><div class="fc-name" style="color:var(--on-surface-variant)">Spotify</div><div class="fc-cat">Entertainment</div><div class="fc-amount" style="color:var(--on-surface-variant)">RM 19.90</div></div><div class="toggle off"><div class="toggle-knob"></div></div><span class="icon-sm">✏</span><span class="icon-danger">🗑</span></div></div>
+        <div class="card"><div class="fc-row"><div class="fc-info"><div class="fc-name">Car insurance</div><div class="fc-cat">Transport</div><div class="fc-amount">RM 210.00</div></div><div class="toggle"><div class="toggle-knob"></div></div><span class="icon-sm">✏</span><span class="icon-danger">🗑</span></div></div>
+        <div class="card"><div class="fc-row"><div class="fc-info"><div class="fc-name">Internet (Unifi)</div><div class="fc-cat">Utilities</div><div class="fc-amount">RM 89.00</div></div><div class="toggle"><div class="toggle-knob"></div></div><span class="icon-sm">✏</span><span class="icon-danger">🗑</span></div></div>
+        <div class="card"><div class="fc-row"><div class="fc-info"><div class="fc-name">Cloud storage</div><div class="fc-amount" style="margin-top:6px;">RM 12.90</div></div><div class="toggle"><div class="toggle-knob"></div></div><span class="icon-sm">✏</span><span class="icon-danger">🗑</span></div></div>
+        <div style="height:88px"></div>
+      </div>
+      <div class="fab">+</div>
+      <div class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item active"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. BUDGET -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Budget</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content">
+        <div class="section-header" style="margin-top:16px;">Budgeted <span class="section-sub">RM 3,500 total</span></div>
+        <div class="budget-tile"><div class="budget-tile-header"><div><div class="budget-cat">Food &amp; Drinks 🍜</div><div class="budget-amounts">RM 480 / RM 800</div></div><span class="tile-icon">🔒</span></div><div class="progress-track"><div class="progress-fill" style="width:60%"></div></div></div>
+        <div class="budget-tile"><div class="budget-tile-header"><div><div class="budget-cat">Transport 🚗</div><div class="budget-amounts">RM 350 / RM 500</div></div><span class="tile-icon">✏</span></div><div class="progress-track"><div class="progress-fill" style="width:70%"></div></div></div>
+        <div class="budget-tile"><div class="budget-tile-header"><div><div class="budget-cat">Shopping 🛍</div><div class="budget-amounts over">RM 320 / RM 300</div></div><span class="tile-icon">✏</span></div><div class="progress-track"><div class="progress-fill over" style="width:100%"></div></div></div>
+        <div class="budget-tile"><div class="budget-tile-header"><div><div class="budget-cat">Entertainment 🎬</div><div class="budget-amounts">RM 60 / RM 400</div></div><span class="tile-icon">✏</span></div><div class="progress-track"><div class="progress-fill" style="width:15%"></div></div></div>
+        <div class="budget-tile"><div class="budget-tile-header"><div><div class="budget-cat">Health 💊</div><div class="budget-amounts">RM 190 / RM 300</div></div><span class="tile-icon">🔒</span></div><div class="progress-track"><div class="progress-fill" style="width:63%"></div></div></div>
+        <div class="budget-tile"><div class="budget-tile-header"><div><div class="budget-cat">Utilities 💡</div><div class="budget-amounts">RM 270 / RM 500</div></div><span class="tile-icon">🔒</span></div><div class="progress-track"><div class="progress-fill" style="width:54%"></div></div></div>
+        <div class="section-header" style="margin-top:20px;">Unbudgeted</div>
+        <div class="unbudgeted-tile"><div class="budget-tile-header"><div><div class="budget-cat">Gifts 🎁</div><div class="unbudgeted-hint">Tap to set budget</div></div><span class="tile-icon">🗑</span></div></div>
+        <div class="unbudgeted-tile"><div class="budget-tile-header"><div><div class="budget-cat">Education 📚</div><div class="unbudgeted-hint">Tap to set budget</div></div><span class="tile-icon">🗑</span></div></div>
+        <div style="height:88px"></div>
+      </div>
+      <div class="fab">+</div>
+      <div class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item active"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SETTINGS -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Settings</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content" style="padding-top:20px;">
+        <div class="settings-section">
+          <div class="settings-heading">Currency</div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input class="outlined-input" value="MYR" maxlength="3" readonly>
+            <button class="btn-primary">Save</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-heading">Appearance</div>
+          <div style="font-size:13px;color:var(--on-surface-variant);margin-bottom:12px;">Color Palette</div>
+          <div class="palette-row">
+            <div class="palette-item"><div class="palette-circle sel"><div class="palette-inner" style="background:#455A64"></div></div><span class="palette-name">Slate</span></div>
+            <div class="palette-item"><div class="palette-circle"><div class="palette-inner" style="background:#2E7D32"></div></div><span class="palette-name">Forest</span></div>
+            <div class="palette-item"><div class="palette-circle"><div class="palette-inner" style="background:#BF360C"></div></div><span class="palette-name">Ember</span></div>
+            <div class="palette-item"><div class="palette-circle"><div class="palette-inner" style="background:#4527A0"></div></div><span class="palette-name">Violet</span></div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-heading">Export Data</div>
+          <div style="font-size:12px;color:var(--on-surface-variant);margin-bottom:14px;line-height:1.6;">Export all expenses, budgets, and fixed costs to your Downloads folder.</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn-outlined">Export as CSV</button>
+            <button class="btn-outlined">Export as JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item active"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main screens row -->
+
+<!-- ── ROW 2: Modals & sheets ── -->
+<div class="row-label" style="margin-top:56px;">Modals &amp; Sheets</div>
+<div class="screens-row">
+
+  <!-- 6. ADD EXPENSE – REGULAR -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Add Expense · Regular</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content" style="filter:brightness(0.8);">
+        <div class="view-selector"><span class="view-label">Regular Expenses</span></div>
+        <div class="hero-card"><div class="hero-label">Available to Spend</div><div class="hero-amount">RM 1,240.00</div></div>
+      </div>
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Add Expense</div>
+        <div class="input-group"><div class="input-label">Amount (MYR) *</div><input class="input-field" value="12.50" readonly></div>
+        <div class="input-group"><div class="input-label">Description</div><input class="input-field" value="Lunch at Mamak" readonly></div>
+        <div class="input-group"><div class="input-label">Category</div><div class="dropdown-field"><span>Food &amp; Drinks</span><span>▾</span></div></div>
+        <div class="input-group"><div class="input-label">Type</div><div class="chip-row"><button class="chip sel">Regular</button><button class="chip">Event</button></div></div>
+        <div class="sheet-actions"><button class="btn-text">Cancel</button><button class="btn-primary" style="padding:10px 24px;border-radius:8px;">Save</button></div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item active"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. ADD EXPENSE – EVENT + NEW EVENT FORM -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Add Expense · New Event</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content" style="filter:brightness(0.8);">
+        <div class="hero-card"><div class="hero-label">Available to Spend</div><div class="hero-amount">RM 1,240.00</div></div>
+      </div>
+      <div class="bottom-sheet" style="padding-bottom:20px;">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Add Expense</div>
+        <div class="input-group"><div class="input-label">Amount *</div><input class="input-field" value="8500" readonly></div>
+        <div class="input-group"><div class="input-label">Description</div><input class="input-field" value="Sushi dinner" readonly></div>
+        <div class="input-group"><div class="input-label">Type</div><div class="chip-row"><button class="chip">Regular</button><button class="chip sel">Event</button></div></div>
+        <div class="input-group"><div class="input-label">Event</div><div class="dropdown-field"><span>+ New Event</span><span>▾</span></div></div>
+        <div style="background:var(--surface-variant);border-radius:12px;padding:14px;margin-bottom:10px;">
+          <div class="input-group" style="margin-bottom:10px;"><div class="input-label">Event Name *</div><input class="input-field" value="Tokyo Trip 2026" readonly></div>
+          <div class="input-group" style="margin-bottom:10px;"><div class="input-label">Currency *</div><input class="input-field" value="JPY" readonly style="max-width:100px;"></div>
+          <div style="display:flex;gap:8px;">
+            <div style="flex:1;"><div class="input-label">Start Date</div><div class="dropdown-field" style="font-size:12px;"><span>15 Mar 2026</span><span>📅</span></div></div>
+            <div style="flex:1;"><div class="input-label">End Date</div><div class="dropdown-field" style="font-size:12px;"><span>22 Mar 2026</span><span>📅</span></div></div>
+          </div>
+        </div>
+        <div class="sheet-actions"><button class="btn-text">Cancel</button><button class="btn-primary" style="padding:10px 24px;border-radius:8px;">Save</button></div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item active"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. DELETE CONFIRMATION DIALOG -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Delete Dialog</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content" style="filter:brightness(0.5);">
+        <div class="section-header" style="margin-top:16px;">Fixed Costs</div>
+        <div class="card"><div class="fc-row"><div class="fc-info"><div class="fc-name">Netflix</div><div class="fc-cat">Entertainment</div><div class="fc-amount">RM 54.90</div></div><div class="toggle"><div class="toggle-knob"></div></div></div></div>
+      </div>
+      <div class="dialog-overlay">
+        <div class="dialog">
+          <div class="dialog-title">Delete Fixed Cost</div>
+          <div class="dialog-body">Are you sure you want to delete "Netflix"? This action cannot be undone.</div>
+          <div class="dialog-actions">
+            <button class="btn-text">Cancel</button>
+            <button class="btn-text" style="color:var(--error);">Delete</button>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item active"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. SET BUDGET SHEET -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Set Budget Sheet</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content" style="filter:brightness(0.8);">
+        <div class="budget-tile"><div class="budget-tile-header"><div><div class="budget-cat">Transport 🚗</div><div class="budget-amounts">RM 350 / RM 500</div></div></div><div class="progress-track"><div class="progress-fill" style="width:70%"></div></div></div>
+      </div>
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Set budget for<br>Transport</div>
+        <div class="input-group" style="margin-top:8px;"><div class="input-label">Monthly limit (MYR)</div><input class="input-field" value="500" readonly></div>
+        <div class="sheet-actions" style="margin-top:16px;"><button class="btn-text">Cancel</button><button class="btn-primary" style="padding:10px 24px;border-radius:8px;">Save</button></div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item active"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. ADD CATEGORY SHEET -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Add Category Sheet</div>
+    <div class="phone">
+      <div class="status-bar"><span class="status-time">9:41</span><span class="status-icons">●●● WiFi 🔋</span></div>
+      <div class="screen-content" style="filter:brightness(0.8);">
+        <div class="unbudgeted-tile"><div class="budget-tile-header"><div><div class="budget-cat">Gifts 🎁</div><div class="unbudgeted-hint">Tap to set budget</div></div></div></div>
+      </div>
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Add Category</div>
+        <div class="input-group"><div class="input-label">Category Name *</div><input class="input-field" value="Hobbies" readonly></div>
+        <div class="input-group">
+          <div class="input-label">Select Icon</div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px;">
+            <div style="width:42px;height:42px;border-radius:10px;border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:20px;">🎮</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">📚</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">✈️</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">🎵</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">🏋️</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">🐾</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">💼</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">🎁</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">🏠</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">💊</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">⚽</div>
+            <div style="width:42px;height:42px;border-radius:10px;border:1px solid #CFD8DC;display:flex;align-items:center;justify-content:center;font-size:20px;">🍜</div>
+          </div>
+        </div>
+        <div class="sheet-actions" style="margin-top:12px;"><button class="btn-text">Cancel</button><button class="btn-primary" style="padding:10px 24px;border-radius:8px;">Save</button></div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item"><div class="nav-icon">⌂</div><div class="nav-label">Overview</div></div>
+        <div class="nav-item"><div class="nav-icon">🔒</div><div class="nav-label">Fixed Costs</div></div>
+        <div class="nav-item active"><div class="nav-icon">◫</div><div class="nav-label">Budget</div></div>
+        <div class="nav-item"><div class="nav-icon">⚙</div><div class="nav-label">Settings</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /modals row -->
+
+</body>
+</html>
